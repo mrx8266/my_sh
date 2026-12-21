@@ -1,0 +1,93 @@
+echo === 1. SIMPLE COMMANDS ===
+echo hello
+echo hello world
+/bin/echo direct-path
+/bin/echo multi   args   here
+
+echo === 2. QUOTES ===
+echo "double quoted string"
+echo 'single quoted string'
+echo "with 'single' inside"
+echo 'with "double" inside'
+echo "a  b"   
+echo 'a  b'
+
+echo === 3. EXTERNAL COMMANDS ===
+ls /
+ls /nonexistent_path_xyz
+echo rc=$?
+true
+echo rc=$?
+false
+echo rc=$?
+
+echo === 4. REDIRECTIONS ===
+echo hello > /tmp/sh_o1
+cat /tmp/sh_o1
+echo world >> /tmp/sh_o1
+cat /tmp/sh_o1
+cat < /tmp/sh_o1
+echo err 2> /tmp/sh_e1
+cat /tmp/sh_e1
+ls /nope 2> /tmp/sh_e2
+echo rc=$?
+cat /tmp/sh_e2
+echo both 1> /tmp/sh_o3 2> /tmp/sh_e3
+cat /tmp/sh_o3
+
+echo === 5. PIPES ===
+echo hello | cat
+echo abc | tr a-z A-Z
+printf "a\nb\nc\n" | wc -l
+echo x | cat | cat | cat
+yes | head -n 3
+echo nope | grep xyz
+echo rc=$?
+
+echo === 6. PIPES + REDIRECT ===
+echo hello | cat > /tmp/sh_p1
+cat /tmp/sh_p1
+ls /nope 2>&1 | cat
+echo rc=$?
+
+echo === 7. BACKGROUND JOBS ===
+sleep 2 &
+echo "job started"
+jobs
+sleep 2 &
+sleep 2 &
+jobs
+wait
+echo "all waited"
+
+echo === 8. BUILTINS ===
+cd /tmp
+pwd
+cd /
+pwd
+cd /nonexistent_xyz
+echo rc=$?
+pwd
+exit_test() { :; }
+: 
+echo "colon ok"
+
+echo === 9. SIGNALS / JOB CONTROL ===
+sleep 30 &
+jobs
+kill %1 2>/dev/null || kill $!
+jobs
+wait 2>/dev/null
+echo "after kill"
+
+echo === 10. EMPTY / EDGE CASES ===
+
+   
+echo "after empty lines"
+echo ""
+echo '' 
+echo a"b"c'd'e
+echo "unterminated quote
+
+echo "after bad quote"
+echo done
